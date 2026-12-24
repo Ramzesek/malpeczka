@@ -32,7 +32,7 @@ button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulati
 .skok:focus{top:1rem}
 
 /* góra */
-.gora{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;height:72px;padding-inline:max(var(--bok),calc((100vw - 84rem)/2 + var(--bok)));transition:background-color .3s}
+.gora{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;height:72px;padding-inline:max(var(--bok),calc((100% - 84rem)/2 + var(--bok)));transition:background-color .3s}
 .gora.pelna,.gora.otwarta{background:var(--noc)}
 .marka{display:inline-flex;align-items:center;gap:.7rem;font-family:var(--naglowki);font-size:var(--sredni);font-weight:800;letter-spacing:-.03em;text-decoration:none}
 .logo{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:var(--logo)}
@@ -136,7 +136,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
   .tekst{gap:1.5rem}
   .pole-pinow{left:70%;top:52%;width:min(54vw,860px);height:min(54vw,860px)}
   .scena{--gx:70%;--gy:50%;--gs:72vw}
-  .scena.czym{--gs:min(72vw,78svh)}
+  .scena.czym{--gs:min(72vw,74svh);--gy:45%}
 }
 
 /* czym jest */
