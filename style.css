@@ -136,7 +136,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
   .tekst{gap:1.5rem}
   .pole-pinow{left:70%;top:52%;width:min(54vw,860px);height:min(54vw,860px)}
   .scena{--gx:70%;--gy:50%;--gs:72vw}
-  .scena.czym{--gs:min(72vw,74svh);--gy:45%}
+  .scena.czym{--gs:min(60vw,64svh);--gy:40%}
 }
 
 /* czym jest */
