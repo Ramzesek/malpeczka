@@ -9,7 +9,23 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#160806">
 <link rel="icon" href="assets/moneta.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
+<script>
+/* Przeglądarki w aplikacjach (Messenger, Instagram) zmieniają wysokość okna przy każdym przewinięciu.
+   Zapamiętujemy ją raz i liczymy od nowa tylko po zmianie szerokości, czyli po obrocie telefonu. Na komputerze zawsze. */
+(function () {
+  var szer = 0, dotyk = matchMedia('(pointer: coarse)').matches;
+  window.wysOkna = 700;
+  function ustaw() {
+    if (innerHeight < 200 || (dotyk && innerWidth === szer)) return;
+    szer = innerWidth;
+    window.wysOkna = innerHeight;
+    document.documentElement.style.setProperty('--vh', innerHeight / 100 + 'px');
+  }
+  ustaw();
+  addEventListener('resize', ustaw);
+})();
+</script>
 </head>
 <body>
 <a class="skok" href="#tresc">Przejdź do treści</a>
@@ -146,6 +162,6 @@
   </div>
 </footer>
 
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

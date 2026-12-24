@@ -330,14 +330,14 @@ function rysujTrase() {
   $$('path', trasa).forEach(p => p.setAttribute('d', d));
   const p = $('path', trasa); dlugosc = p.getTotalLength();
   punkty = Array.from({ length: 401 }, (_, i) => p.getPointAtLength(dlugosc * i / 400));
-  wysokosc = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  wysokosc = Math.max(1, document.documentElement.scrollHeight - wysOkna);
   terazY = celTrasy();
   cancelAnimationFrame(ruchTrasy);
   idzTrasa();
 }
 const sladSvg = $('svg', slad);
 let terazY = 0, ruchTrasy = 0;
-const celTrasy = () => scrollY + innerHeight * (.5 + .3 * Math.min(1, scrollY / wysokosc));
+const celTrasy = () => scrollY + wysOkna * (.5 + .3 * Math.min(1, scrollY / wysokosc));
 function ustawTrase() {
   /* linia zawsze biegnie w dół, więc wystarczy odsłonić ją do wysokości małpki */
   let a = 0, b = punkty.length - 1;
@@ -353,7 +353,7 @@ function idzTrasa() {
   ruchTrasy = 0;
   if (!punkty.length) return;
   const roznica = celTrasy() - terazY;
-  terazY += spokojnie || Math.abs(roznica) < .5 || Math.abs(roznica) > innerHeight * 1.5 ? roznica : roznica * .22;
+  terazY += spokojnie || Math.abs(roznica) < .5 || Math.abs(roznica) > wysOkna * 1.5 ? roznica : roznica * .22;
   ustawTrase();
   glowa.style.opacity = scrollY > 40 ? 1 : 0;
   if (terazY !== celTrasy()) ruchTrasy = requestAnimationFrame(idzTrasa);
