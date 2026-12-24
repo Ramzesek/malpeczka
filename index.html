@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Małpeczka - znajdź ekipę na dziś</title>
+<meta name="claude:search" content="Strona aplikacji mobilnej Małpeczka, która pomaga znaleźć ekipę do wyjścia na miasto. Jedna ciemna, nocna scena: małpka na koncercie, świecąca trasa prowadząca przez stronę, mapa miasta z suwakiem zasięgu, działający telefon, monety Małpeczki i ranking na wieżowcach. Landing page.">
+<meta name="description" content="Małpeczka pokazuje, kto w Twojej okolicy ma ochotę wyjść właśnie teraz. Wrzuć pomysł, zbierz ekipę i wyjdźcie na miasto.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#160806">
+<link rel="icon" href="assets/moneta.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skok" href="#tresc">Przejdź do treści</a>
+
+<header class="gora" id="gora">
+  <a class="marka" href="#start"><span class="logo"><img src="assets/logo.svg" alt="" width="34" height="26"></span>Małpeczka</a>
+  <button class="hamburger" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Otwórz menu"><i></i><i></i><i></i></button>
+  <nav class="menu" id="menu" aria-label="Główne menu">
+    <a href="#czym-jest">Czym jest</a>
+    <a href="#jak-to-dziala">Jak to działa</a>
+    <a href="#malpeczki">Małpeczki</a>
+    <a href="#ranking">Ranking</a>
+    <a href="#kontakt">Kontakt</a>
+    <a class="menu-cta" href="#pobierz">Pobierz</a>
+  </nav>
+</header>
+
+<main id="tresc">
+<div class="trasa" id="trasa" aria-hidden="true">
+  <svg class="trasa-plan"><path/></svg>
+  <div class="trasa-slad"><svg><path/><path/></svg></div>
+  <div class="scena-pin glowa"><img src="assets/awatar-7.jpg" alt="" width="220" height="220"></div>
+</div>
+
+<section class="hero" id="start">
+  <picture class="hero-tlum">
+    <source media="(max-width: 760px)" srcset="assets/hero-tlum-mobile.jpg">
+    <img src="assets/hero-tlum.jpg" alt="" width="2200" height="1466" fetchpriority="high">
+  </picture>
+  <div class="hero-swiatlo" aria-hidden="true"></div>
+  <img class="hero-malpka" src="assets/malpka.webp" width="1536" height="1024" fetchpriority="high"
+       alt="Roześmiana małpka w żółtej bluzie robi selfie na koncercie. W jej okularach odbija się tłum.">
+  <img class="hero-sylwetki" src="assets/hero-sylwetki.webp" alt="" width="1800" height="499">
+  <div class="hero-cien" aria-hidden="true"></div>
+  <div class="hero-tekst">
+    <h1>Miasto czeka. Brakuje tylko ekipy.</h1>
+    <p>Zobacz, kto w okolicy chce wyjść właśnie teraz.</p>
+    <div class="sklepy" data-sklepy></div>
+  </div>
+</section>
+
+<section class="scena czym" id="czym-jest">
+  <div class="wachlarz" aria-hidden="true" inert>
+    <div class="telefon t-lewy"><div class="ekran" data-ekran="mapa"></div></div>
+    <div class="telefon t-prawy"><div class="ekran" data-ekran="czaty"></div></div>
+    <div class="telefon t-srodek"><div class="ekran" data-ekran="odkrywaj"></div></div>
+  </div>
+  <div class="srodek">
+    <div class="tekst">
+      <h2>Wyjdź z domu bez planu</h2>
+      <p>Koncert, kręgle albo spacer z kimś z okolicy.</p>
+    </div>
+  </div>
+</section>
+
+<section class="scena zasieg" id="zasieg">
+  <div class="tlo" aria-hidden="true"></div>
+  <div class="pole-pinow" id="scena" aria-hidden="true"><div class="krag"></div></div>
+  <div class="srodek">
+    <div class="tekst"><h2>Ty ustalasz, jak daleko sięgasz</h2></div>
+    <div class="suwak">
+      <label for="promien">Zasięg <output id="promien-km" for="promien">5 km</output></label>
+      <input type="range" id="promien" min="0" max="5" step="1" value="2">
+    </div>
+  </div>
+</section>
+
+<section class="scena jak" id="jak-to-dziala">
+  <div class="srodek">
+    <div class="tekst">
+      <h2>Ten telefon działa. Klikaj.</h2>
+      <div class="wybor" role="tablist" aria-label="Kroki" id="kroki"></div>
+      <p id="krok-opis" class="krok-opis" aria-live="polite"></p>
+    </div>
+    <div class="telefon demo" id="demo-panel" role="tabpanel" aria-label="Interaktywny podgląd aplikacji">
+      <div class="ekran" id="demo"></div>
+    </div>
+  </div>
+</section>
+
+<section class="scena monety" id="malpeczki">
+  <div class="stosy" id="stosy" aria-hidden="true"></div>
+  <button class="moneta" id="moneta" aria-label="Zakręć monetą"><img src="assets/moneta.svg" alt="" width="200" height="200"></button>
+  <div class="srodek">
+    <div class="tekst">
+      <h2>Zbieraj Małpeczki</h2>
+      <p>Dzielisz się czymś, dostajesz monety. Wydajesz je na swoje ogłoszenia.</p>
+      <p class="saldo" aria-live="polite"><strong id="saldo">120</strong> Małpeczek</p>
+    </div>
+    <div class="kasa" id="kasa">
+      <button class="zarob" data-kwota="20"><span>Dzielę się</span><b>+20</b></button>
+      <button data-kwota="-10"><span>Szukam kompana</span><b>-10</b></button>
+      <button data-kwota="-15"><span>Podbij ogłoszenie</span><b>-15</b></button>
+      <button data-kwota="-10"><span>Wyróżnij profil</span><b>-10</b></button>
+    </div>
+  </div>
+</section>
+
+<section class="scena ranking" id="ranking">
+  <div class="niebo" aria-hidden="true"><div class="slonce"></div><img class="panorama" src="assets/panorama.svg" alt="" width="1600" height="600"></div>
+  <div class="srodek">
+    <div class="tekst">
+      <h2>Ranking Małpeczek</h2>
+      <p>Kto był na największej liczbie spotkań? Na razie to przykładowe wyniki.</p>
+      <div class="wybor miasta" id="miasta" role="group" aria-label="Wybierz miasto"></div>
+    </div>
+  </div>
+  <ol class="wieze" id="wieze"></ol>
+</section>
+
+<section class="scena pobierz" id="pobierz">
+  <div class="tlo" aria-hidden="true"></div>
+  <div class="ekipa" aria-hidden="true">
+    <img class="ekipa-lewa" src="assets/ekipa-lewa.webp" alt="" width="1000" height="667" loading="lazy">
+    <img class="ekipa-prawa" src="assets/ekipa-prawa.webp" alt="" width="1000" height="667" loading="lazy">
+    <img class="pobierz-malpka" src="assets/malpka.webp" alt="" width="1536" height="1024" loading="lazy">
+  </div>
+  <img class="pobierz-tlum" src="assets/hero-sylwetki.webp" alt="" width="1800" height="499" loading="lazy">
+  <div class="srodek">
+    <div class="tekst">
+      <h2>To co, idziemy?</h2>
+      <p>Pobierz Małpeczkę na iPhone'a albo Androida.</p>
+      <div class="sklepy" data-sklepy></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="stopka" id="kontakt">
+  <div class="srodek">
+    <h2>Napisz do nas</h2>
+    <a class="mail" id="mail" href="#kontakt"></a>
+    <p>Aplikacja tylko dla osób pełnoletnich, 18+</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
